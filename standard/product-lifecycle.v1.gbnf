@@ -3,7 +3,7 @@
 # prices, settlement amounts, marketing copy, credentials, hostnames or
 # deployment commands.
 root ::= request
-request ::= "{\"$schema\":\"https://wellmanifest.dev/schemas/product-lifecycle/v1\",\"schema\":\"wellmanifest.product-lifecycle-request/v1\",\"requestId\":" identifier ",\"operation\":" operation ",\"catalogRef\":" catalog-ref ",\"productRef\":" product-ref ",\"legalPackRef\":" pack-ref ",\"intentRef\":" intent-ref ",\"grantRef\":" grant-ref ",\"planHash\":" sha256 "}"
+request ::= "{\"$schema\":\"https://wellmanifest.com/schemas/product-lifecycle/v1\",\"schema\":\"wellmanifest.product-lifecycle-request/v1\",\"requestId\":" identifier ",\"operation\":" operation ",\"catalogRef\":" catalog-ref ",\"productRef\":" product-ref ",\"legalPackRef\":" pack-ref ",\"intentRef\":" intent-ref ",\"grantRef\":" grant-ref ",\"planHash\":" sha256 "}"
 operation ::= "\"inspect\"" | "\"register\"" | "\"release\"" | "\"restrict\"" | "\"deprecate\"" | "\"withdraw\"" | "\"sunset\""
 identifier ::= "\"" lower id-tail "\""
 catalog-ref ::= "\"catalog://" authority "/" path "/v" positive-digits "\""

@@ -7,7 +7,7 @@ import copy
 from collections.abc import Callable
 from typing import Any
 
-SCHEMA_URI = "https://wellmanifest.dev/schemas/product-lifecycle/v1"
+SCHEMA_URI = "https://wellmanifest.com/schemas/product-lifecycle/v1"
 
 
 def catalog_example() -> dict[str, Any]:

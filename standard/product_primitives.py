@@ -32,12 +32,12 @@ from product_io import (  # noqa: E402
     strict_loads,
 )
 
-SCHEMA_URI = "https://wellmanifest.dev/schemas/product-lifecycle/v1"
+SCHEMA_URI = "https://wellmanifest.com/schemas/product-lifecycle/v1"
 SCHEMA_PATH = ROOT / "product-lifecycle.schema.json"
 GRAMMAR_PATH = ROOT / "product-lifecycle.v1.gbnf"
 LIFECYCLE_PATH = ROOT / "product-lifecycle.lifecycle"
-SCHEMA_DIGEST = "d80ab5ddb5e3393f83261c29f53ad4e60be4855f3d5d8f6d1d1dd6dd5f8b87c6"
-GRAMMAR_DIGEST = "f54372cd1e613b3d120a577987937fc7e3cc7dd795a246ecffad155d16e32f56"
+SCHEMA_DIGEST = "f808aaa596f1cd83bf8d559ac1e417156e2a39ec8015c41e0b2e9609fa180239"
+GRAMMAR_DIGEST = "13884f33469d7dfa666c93f164106df21234d4ff151c49e68bc915b65621d7c8"
 LIFECYCLE_SOURCE_REVISION = "12bdc4c899bd6119cc30fca51d00a62b8582fa79"
 LIFECYCLE_VALIDATOR_DIGESTS = {
     "lifecycle.py": "c0fdaad649f9740a894e785686a3d78f0d9a18e914ba7d5d5c673498326b8f71",
