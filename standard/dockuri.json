@@ -1,0 +1,132 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "wellmanifest-product-lifecycle",
+  "repository": "https://github.com/wellmanifest/product-lifecycle",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "product_lifecycle_run_all",
+      "name": "product_lifecycle_run_all",
+      "uri": "proc://wellmanifest-product-lifecycle/conformance/run-all/v1",
+      "desc": "Run all read-only product-lifecycle conformance and adversarial checks.",
+      "effects": ["read"],
+      "runtimeRef": "standard/conformance.py:run_all",
+      "tags": ["product-lifecycle", "conformance"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "product_lifecycle_validate_catalog",
+      "name": "product_lifecycle_validate_catalog",
+      "uri": "proc://wellmanifest-product-lifecycle/validate/catalog/v1",
+      "desc": "Validate a product-lifecycle catalog record fail-closed.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/conformance.py:validate_catalog",
+      "tags": ["product-lifecycle", "catalog", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["c", "value"],
+        "properties": {
+          "c": {"type": "object"},
+          "value": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "null"
+      }
+    },
+    {
+      "id": "product_lifecycle_validate_product",
+      "name": "product_lifecycle_validate_product",
+      "uri": "proc://wellmanifest-product-lifecycle/validate/product/v1",
+      "desc": "Validate a product-lifecycle product definition fail-closed.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/conformance.py:validate_product",
+      "tags": ["product-lifecycle", "product", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["c", "value"],
+        "properties": {
+          "c": {"type": "object"},
+          "value": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "null"
+      }
+    },
+    {
+      "id": "product_lifecycle_validate_request",
+      "name": "product_lifecycle_validate_request",
+      "uri": "proc://wellmanifest-product-lifecycle/validate/request/v1",
+      "desc": "Validate a product-lifecycle request object fail-closed.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/conformance.py:validate_request",
+      "tags": ["product-lifecycle", "request", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["c", "value"],
+        "properties": {
+          "c": {"type": "object"},
+          "value": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "null"
+      }
+    },
+    {
+      "id": "product_lifecycle_validate_lifecycle",
+      "name": "product_lifecycle_validate_lifecycle",
+      "uri": "proc://wellmanifest-product-lifecycle/validate/lifecycle/v1",
+      "desc": "Validate a product-lifecycle state record without mutating state.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/conformance.py:validate_lifecycle",
+      "tags": ["product-lifecycle", "lifecycle", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["c", "value"],
+        "properties": {
+          "c": {"type": "object"},
+          "value": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "null"
+      }
+    },
+    {
+      "id": "product_lifecycle_validate_receipt",
+      "name": "product_lifecycle_validate_receipt",
+      "uri": "proc://wellmanifest-product-lifecycle/validate/receipt/v1",
+      "desc": "Validate a product-lifecycle receipt fail-closed.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/conformance.py:validate_receipt",
+      "tags": ["product-lifecycle", "receipt", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["c", "value"],
+        "properties": {
+          "c": {"type": "object"},
+          "value": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "null"
+      }
+    }
+  ]
+}
