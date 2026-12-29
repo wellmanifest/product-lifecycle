@@ -1,0 +1,83 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-019",
+  "summary": "Close product_lifecycle_run_all outputSchema in DockURI manifest with live schema tests",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-019/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "standard/dockuri.json",
+    "standard/test_dockuri_manifest.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "8fda8198aed140cc4924ebaf309a6f8a03661d8d",
+    "targetBranch": "main",
+    "outcome": "Close product_lifecycle_run_all outputSchema in standard/dockuri.json (5/6 -> 6/6) with additionalProperties: false and validate live run_all() output and extra-key rejection in standard/test_dockuri_manifest.py.",
+    "nonGoals": [
+      "No execution authority grant, network access, or modifications to existing product-lifecycle validators or schemas."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Tighten product_lifecycle_run_all outputSchema to the exact 7-field conformance dict and assert Draft 2020-12 compliance against live run_all().",
+      "components": [
+        {
+          "name": "dockuri-manifest",
+          "paths": [
+            "standard/dockuri.json",
+            "standard/test_dockuri_manifest.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the ticket commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "ruff check standard/test_dockuri_manifest.py",
+          "PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s standard -p test_dockuri_manifest.py -v"
+        ],
+        "evidence": "All 6/6 outputSchemas closed and live run_all() validates against Draft 2020-12."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -v",
+          "PYTHONDONTWRITEBYTECODE=1 python3 -B standard/conformance.py --all",
+          "./project/governance-check.sh"
+        ],
+        "evidence": "Conformance ok=true, tests pass, and governance reports GOV-PASS."
+      }
+    ]
+  }
+}

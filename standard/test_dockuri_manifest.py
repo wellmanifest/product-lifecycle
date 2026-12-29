@@ -90,7 +90,33 @@ class ProductLifecycleDockuriManifestTests(unittest.TestCase):
 
         contracts = conformance.Contracts()
         catalog = product_fixtures.catalog_example()
-        self.assertTrue(resolved["product_lifecycle_run_all"]()["ok"])
+        run_all_out = resolved["product_lifecycle_run_all"]()
+        self.assertTrue(run_all_out["ok"])
+        run_all_op = next(
+            op for op in manifest["operations"] if op["id"] == "product_lifecycle_run_all"
+        )
+        run_all_schema = run_all_op["outputSchema"]
+        self.assertEqual(run_all_schema["type"], "object")
+        self.assertIs(run_all_schema["additionalProperties"], False)
+        for op in manifest["operations"]:
+            out_schema = op["outputSchema"]
+            if out_schema.get("type") == "object":
+                self.assertIs(out_schema.get("additionalProperties"), False, op["id"])
+        roundtrip = json.loads(json.dumps(run_all_out))
+        try:
+            from jsonschema import Draft202012Validator
+
+            self.assertEqual(list(Draft202012Validator(run_all_schema).iter_errors(roundtrip)), [])
+            self.assertTrue(
+                list(
+                    Draft202012Validator(run_all_schema).iter_errors(
+                        {**roundtrip, "extra_key": True}
+                    )
+                )
+            )
+        except ImportError:
+            self.assertEqual(set(roundtrip), set(run_all_schema["properties"]))
+            self.assertTrue(set(roundtrip) - set(run_all_schema["required"]) == set())
         self.assertIsNone(resolved["product_lifecycle_validate_catalog"](contracts, catalog))
         self.assertIsNone(
             resolved["product_lifecycle_validate_product"](contracts, catalog["products"][0])
